@@ -6,8 +6,8 @@ WORKDIR /app
 COPY backend/package*.json ./backend/
 COPY frontend/package*.json ./frontend/
 
-RUN cd backend && npm ci
-RUN cd frontend && npm ci
+RUN cd backend && npm install
+RUN cd frontend && npm install
 
 # 소스 복사
 COPY backend ./backend
