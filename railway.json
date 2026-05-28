@@ -1,9 +1,6 @@
 {
   "$schema": "https://railway.com/railway.schema.json",
-  "build": {},
-  "deploy": {
-    "variables": {
-      "RAILPACK_INSTALL_CMD": "npm install --include=dev && cd frontend && npm install --include=dev && cd ../backend && npm install --include=dev"
-    }
+  "build": {
+    "dockerfilePath": "backend/Dockerfile"
   }
 }
