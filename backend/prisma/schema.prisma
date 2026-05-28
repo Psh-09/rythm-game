@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Score {
+  id         Int      @id @default(autoincrement())
+  songTitle  String
+  genre      String
+  vibe       String
+  bpm        Int
+  difficulty String
+  score      Int
+  accuracy   Float
+  maxCombo   Int
+  miss       Int
+  rank       String
+  playedAt   DateTime @default(now())
+}
+
+model Settings {
+  id         Int    @id @default(1)
+  keyLane0   String @default("d")
+  keyLane1   String @default("f")
+  keyLane2   String @default("j")
+  keyLane3   String @default("k")
+  masterVol  Float  @default(1.0)
+  drumVol    Float  @default(1.0)
+  bassVol    Float  @default(0.8)
+  melodyVol  Float  @default(0.8)
+  sfxVol     Float  @default(1.0)
+  noteSpeed  Float  @default(1.0)
+}
